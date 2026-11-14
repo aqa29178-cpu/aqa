@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f0e7">
+<meta name="description" content="SketchVerse — explore a gallery of sketch-style art and upload your own sketches.">
+<title>SketchVerse — A Gallery of Lines & Imagination</title>
+<style>
+:root{--paper:#f6f0e7;--card:#fffdf8;--ink:#26231f;--muted:#766e65;--rust:#c85c3b;--gold:#e3b45b;--sage:#9eaa91;--line:#ded5c9;--shadow:0 16px 42px #34251912}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1200px,calc(100% - 40px));margin:auto}
+.topbar{background:var(--ink);color:#fff;padding:9px 14px;text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+header{position:sticky;top:0;z-index:20;background:#f6f0e7ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{font-family:Georgia,serif;font-size:25px;font-weight:bold;letter-spacing:-1px}.brand span{color:var(--rust)}.navlinks{display:flex;align-items:center;gap:25px;font-size:13px;font-weight:700}.navlinks a:hover{color:var(--rust)}.upload-nav{border:0;background:var(--rust);color:white;border-radius:30px;padding:12px 18px;font-size:12px;font-weight:bold}.menu{display:none;border:1px solid var(--line);background:var(--card);padding:10px 13px;border-radius:12px}
+.hero{padding:72px 0 62px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px}.eyebrow{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:9px 13px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;background:#fffaf2}.hero h1{font:700 clamp(45px,6.5vw,82px)/.98 Georgia,serif;letter-spacing:-3px;margin:22px 0}.hero h1 em{font-weight:400;color:var(--rust)}.hero p{font-size:16px;line-height:1.8;color:var(--muted);max-width:520px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border-radius:30px;padding:14px 21px;font-weight:bold;font-size:13px;border:1px solid var(--ink);display:inline-block}.btn.dark{background:var(--ink);color:white}.btn.light{background:transparent}.hero-art{position:relative;min-height:430px;background:#e9dfd0;border-radius:48% 48% 16px 16px;display:grid;place-items:center;transform:rotate(1deg)}.hero-art svg{width:86%;height:auto;max-height:400px;filter:drop-shadow(0 12px 14px #32271b10)}.stamp{position:absolute;right:-12px;top:22px;background:var(--gold);border-radius:50%;width:105px;height:105px;display:grid;place-items:center;text-align:center;font:700 13px/1.3 Georgia,serif;transform:rotate(10deg)}
+.section{padding:65px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:25px}.kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--rust);font-weight:bold}.section h2{font:700 clamp(32px,4vw,48px)/1.05 Georgia,serif;letter-spacing:-1.5px;margin:10px 0}.section-head p{color:var(--muted);max-width:440px;line-height:1.7;font-size:14px;margin:0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.search{flex:1;min-width:220px;border:1px solid var(--line);background:var(--card);border-radius:30px;padding:13px 17px;outline:none}.search:focus,select:focus{border-color:var(--rust)}.filter{border:1px solid var(--line);background:var(--card);border-radius:30px;padding:12px 15px;color:var(--ink)}.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.art-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:10px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;min-width:0}.art-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px #34251918}.art-image{width:100%;aspect-ratio:4/4.5;display:block;background:#f0e8dc;border-radius:10px;overflow:hidden}.art-image svg{width:100%;height:100%;display:block}.art-meta{display:flex;justify-content:space-between;align-items:start;gap:8px;padding:12px 3px 3px}.art-meta h3{font:700 16px Georgia,serif;margin:0 0 5px}.art-meta p{font-size:11px;color:var(--muted);margin:0}.number{font-size:10px;color:var(--rust);font-weight:bold;white-space:nowrap}.empty{display:none;text-align:center;color:var(--muted);padding:40px}.upload-section{background:#e9dfd0}.upload-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}.upload-copy h2{font:700 clamp(34px,4vw,48px)/1.05 Georgia,serif;margin:12px 0}.upload-copy p{line-height:1.8;color:var(--muted);font-size:14px}.upload-box{background:var(--card);border:2px dashed #c8a99b;border-radius:20px;padding:28px;text-align:center}.upload-icon{font-size:36px}.upload-box h3{font:700 23px Georgia,serif;margin:10px 0}.upload-box p{font-size:12px;color:var(--muted);line-height:1.6}.file-input{display:none}.pick{display:inline-block;background:var(--rust);color:#fff;border-radius:30px;padding:13px 19px;font-size:12px;font-weight:bold;cursor:pointer;margin:8px}.preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;margin-top:18px}.preview figure{margin:0}.preview img{width:100%;height:100px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.preview figcaption{font-size:10px;color:var(--muted);overflow-wrap:anywhere;margin-top:5px}.upload-note{font-size:11px!important}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.step{border-top:1px solid var(--line);padding:18px 0}.step strong{color:var(--rust);font-size:12px}.step h3{font:700 20px Georgia,serif;margin:9px 0}.step p{color:var(--muted);font-size:12px;line-height:1.7}
+footer{background:var(--ink);color:#f9f2e8;padding:35px 0}.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-row p{font-size:12px;color:#c9bfb3;line-height:1.7}.footer-brand{font:700 23px Georgia,serif}.footer-brand span{color:#ef9878}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:white;border-radius:30px;padding:13px 18px;font-size:12px;z-index:50;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.detail-modal{position:fixed;inset:0;z-index:100;background:#1d1916b8;display:none;align-items:center;justify-content:center;padding:18px}
+.detail-modal.open{display:flex}.detail-panel{width:min(900px,100%);max-height:92vh;overflow:auto;background:var(--card);border-radius:22px;display:grid;grid-template-columns:1fr 1fr;position:relative;box-shadow:0 24px 80px #0003}
+.detail-art{padding:22px;background:#eee4d6;display:grid;place-items:center;border-radius:22px 0 0 22px}.detail-art svg{width:100%;max-height:570px}
+.detail-copy{padding:38px 30px}.detail-copy .kicker{margin-bottom:12px}.detail-copy h2{font:700 clamp(30px,4vw,44px)/1.05 Georgia,serif;margin:8px 0 15px}.detail-copy p{line-height:1.8;color:var(--muted);font-size:14px}.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.detail-actions button{border:0;border-radius:30px;background:var(--ink);color:#fff;padding:13px 17px;font-weight:bold;font-size:12px}.detail-actions .secondary{background:#e9dfd0;color:var(--ink)}.modal-close{position:absolute;right:12px;top:12px;border:0;border-radius:50%;width:38px;height:38px;background:#fff;color:var(--ink);font-size:22px;z-index:2}.card-open{border:0;background:none;padding:0;display:block;width:100%;text-align:left;color:inherit}.card-open:focus-visible{outline:3px solid var(--rust);outline-offset:4px;border-radius:12px}
+@media(max-width:650px){.detail-panel{grid-template-columns:1fr}.detail-art{border-radius:22px 22px 0 0;padding:16px}.detail-art svg{max-height:300px}.detail-copy{padding:24px 20px}}
+
+@media(max-width:950px){.hero-grid{gap:25px}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-art{min-height:360px}.upload-layout{gap:20px}}
+@media(max-width:650px){.wrap{width:calc(100% - 28px)}.nav{min-height:65px}.menu{display:block}.navlinks{display:none;position:absolute;left:0;right:0;top:65px;background:var(--paper);padding:18px 22px 22px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.navlinks a{padding:5px}.upload-nav{display:none}.hero{padding:45px 0}.hero-grid{grid-template-columns:1fr;gap:28px}.hero h1{font-size:58px}.hero-art{min-height:310px;width:95%;margin:auto}.stamp{width:82px;height:82px;font-size:11px;right:-5px}.section{padding:48px 0}.section-head{display:block}.section-head p{margin-top:12px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.art-card{padding:7px;border-radius:12px}.art-meta h3{font-size:14px}.toolbar{gap:7px}.search{width:100%;flex-basis:100%}.filter{flex:1;min-width:0;font-size:12px}.upload-layout{grid-template-columns:1fr}.upload-box{padding:22px 14px}.steps{grid-template-columns:1fr;gap:4px}.footer-row{align-items:start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topbar">A little art, a lot of imagination · 150+ original sketch-style studies to explore</div>
+<header><div class="wrap nav">
+<a class="brand" href="#home">Sketch<span>Verse</span>.</a>
+<nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#gallery">Sketch Gallery</a><a href="#upload">Upload Your Sketch</a><a href="#how">How it works</a></nav>
+<div><button class="upload-nav" onclick="document.getElementById('upload').scrollIntoView({behavior:'smooth'})">Upload a sketch ↗</button><button class="menu" aria-label="Open menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button></div>
+</div></header>
+<main id="home">
+<section class="hero"><div class="wrap hero-grid">
+<div><span class="eyebrow">✦ The sketchbook is open</span><h1>Art begins<br>with a <em>single</em><br>line.</h1><p>Explore pencil-inspired portraits, realistic human faces, human figure studies, anime characters, nature, animals, architecture and everyday objects. Have a sketch of your own? Add it to your personal preview gallery.</p><div class="actions"><a class="btn dark" href="#gallery">Explore 150+ sketches ↓</a><a class="btn light" href="#upload">Upload your art ↗</a></div></div>
+<div class="hero-art" aria-label="Decorative pencil sketch"><svg viewBox="0 0 420 440" role="img" aria-label="Pencil sketch of a vase with flowers"><g fill="none" stroke="#39332d" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.4" d="M208 340 C197 302 203 275 212 240 M211 274 C178 257 165 237 162 213 M211 291 C242 263 256 241 258 210 M209 254 C218 215 211 184 205 161"/><path stroke-width="2" d="M162 214 C138 201 135 178 151 166 C168 156 186 172 182 190 C178 203 169 211 162 214Z M258 211 C280 192 278 168 260 163 C242 158 231 180 240 196 C245 204 252 209 258 211Z M205 161 C184 144 190 122 207 118 C226 115 235 139 218 153 C213 157 209 159 205 161Z"/><path stroke-width="2.2" d="M155 340 Q148 370 164 395 Q208 414 254 395 Q270 370 263 340Z M151 340 Q209 353 267 340 M164 395 L254 395"/><path stroke-width="1.2" d="M166 348 l8 42 m8 -39 l6 43 m12 -42 l2 43 m15 -43 l-2 43 m17 -44 l-7 41 m20 -43 l-10 40 M130 104 q-16 -10 -10 -26 q14 8 10 26 M291 116 q17 -8 15 -26 q-16 7 -15 26"/><path stroke-width="1.1" d="M92 374 Q119 361 139 375 M284 380 Q312 364 332 378 M91 386 Q119 374 140 388 M287 393 Q310 380 333 393"/></g><g fill="#c85c3b" opacity=".75"><circle cx="151" cy="176" r="4"/><circle cx="260" cy="177" r="4"/><circle cx="207" cy="132" r="4"/></g></svg><div class="stamp">DRAWN<br>WITH<br>FEELING ✦</div></div>
+</div></section>
+<section class="section" id="gallery"><div class="wrap"><div class="section-head"><div><div class="kicker">The community sketchbook</div><h2>130+ little works of art.</h2></div><p>Browse the gallery by theme or search for a subject. Browse original generated sketch-style vector illustrations across nine themes, including anime, human faces and figure drawing.</p></div>
+<div class="toolbar"><input class="search" id="search" type="search" placeholder="Search sketches (e.g. cat, flower, house)…" aria-label="Search sketches"><select class="filter" id="category" aria-label="Filter by category"><option value="all">All categories</option><option>Animals</option><option>Nature</option><option>Portraits</option><option>Human Faces</option><option>Human Sketches</option><option>Anime</option><option>Anime Characters</option><option>Objects</option><option>Architecture</option><option>Fantasy</option></select><select class="filter" id="sort" aria-label="Sort sketches"><option value="default">Featured order</option><option value="az">Name A–Z</option></select></div>
+<div class="gallery" id="galleryGrid"></div><div class="empty" id="empty">No sketches found. Try another search or category.</div>
+</div></section>
+<section class="section upload-section" id="upload"><div class="wrap upload-layout"><div class="upload-copy"><div class="kicker">Your art belongs here</div><h2>Bring your own sketch to the page.</h2><p>Choose photos or scanned images of your artwork from your phone or computer. You can preview them here before sharing or saving them.</p><div class="steps"><div class="step"><strong>01 / SELECT</strong><h3>Pick your art</h3><p>Choose JPG, PNG, GIF or WebP images.</p></div><div class="step"><strong>02 / PREVIEW</strong><h3>See it here</h3><p>Your selected sketches appear in the preview area.</p></div><div class="step"><strong>03 / SAVE</strong><h3>Keep a copy</h3><p>Download a selected preview or save the images on your device.</p></div></div></div>
+<div class="upload-box"><div class="upload-icon">✎</div><h3>Upload your sketch</h3><p>Select one or more sketch images. For privacy, files are previewed in this browser and are not uploaded to a server.</p><label class="pick" for="sketchFiles">Choose sketch files +</label><input class="file-input" id="sketchFiles" type="file" accept="image/*" multiple><div class="preview" id="uploadPreview"></div><p class="upload-note">Tip: a clear, well-lit photo or scan shows pencil details best.</p></div>
+</div></section>
+<section class="section" id="how"><div class="wrap"><div class="section-head"><div><div class="kicker">Simple and creative</div><h2>Made for curious minds.</h2></div><p>Use the gallery for inspiration, filter by subject, and keep your own sketch collection close at hand.</p></div><div class="steps"><div class="step"><strong>01 / EXPLORE</strong><h3>Find inspiration</h3><p>Discover original sketch-style illustrations across nine themes, including anime character studies.</p></div><div class="step"><strong>02 / FILTER</strong><h3>Follow a feeling</h3><p>Search by subject or narrow the gallery to a category.</p></div><div class="step"><strong>03 / CREATE</strong><h3>Add your own</h3><p>Upload local image files to preview your personal artwork.</p></div></div></div></section>
+</main>
+<footer><div class="wrap footer-row"><div><div class="footer-brand">Sketch<span>Verse</span>.</div><p>A sketchbook for inspiration, observation and imagination.</p></div><p>Demo art gallery · Upload previews stay on your device.<br>© 2026 SketchVerse</p></div></footer>
+
+<div class="detail-modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="detail-panel">
+    <button class="modal-close" id="modalClose" aria-label="Close details">×</button>
+    <div class="detail-art" id="detailArt"></div>
+    <div class="detail-copy">
+      <div class="kicker" id="detailCategory">SKETCH STUDY</div>
+      <h2 id="detailTitle">Sketch details</h2>
+      <p id="detailDescription"></p>
+      <p><strong>Artist note:</strong> This page uses an original, decorative sketch-style illustration as a visual study. It is not an official character illustration.</p>
+      <div class="detail-actions">
+        <button id="downloadSketch" type="button">Download SVG</button>
+        <button class="secondary" id="printSketch" type="button">Print page</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+const subjects = [
+["Animals","Cat Portrait"],["Animals","Sleeping Cat"],["Animals","Curious Kitten"],["Animals","Wild Fox"],["Animals","Forest Deer"],["Animals","Little Rabbit"],["Animals","Wise Owl"],["Animals","Songbird"],["Animals","Butterfly Study"],["Animals","Koi Fish"],["Animals","Horse Study"],["Animals","Elephant Portrait"],["Animals","Wolf Gaze"],["Animals","Puppy Sketch"],["Animals","Turtle Study"],["Animals","Hummingbird"],["Animals","Swan on Water"],["Animals","Mountain Goat"],
+["Human Faces","Realistic Face Study"],["Human Faces","Expressive Eyes"],["Human Faces","Side Profile Study"],["Human Faces","Smiling Portrait"],["Human Faces","Freckled Face"],["Human Faces","Portrait in Shadow"],["Human Faces","Mature Face Study"],["Human Faces","Soft Features"],["Human Faces","Nose and Lips Study"],["Human Faces","Detailed Eye Sketch"],
+["Human Sketches","Figure in Motion"],["Human Sketches","Standing Figure"],["Human Sketches","Seated Reader"],["Human Sketches","Hands Holding Cup"],["Human Sketches","Dancer Pose"],["Human Sketches","Person in Coat"],["Human Sketches","Walking Figure"],["Human Sketches","Gesture Drawing"],["Human Sketches","Artist at Work"],["Human Sketches","Casual Outfit Study"],
+["Anime","Anime Hero"],["Anime","Anime Girl Portrait"],["Anime","Shonen Action Pose"],["Anime","Chibi Character"],["Anime","Anime Eyes Study"],["Anime","Magical Girl"],["Anime","Samurai Anime Style"],["Anime","Anime Boy with Spiky Hair"],["Anime","Fantasy Anime Character"],["Anime","Cute Anime Cat Girl"],["Anime","Anime School Portrait"],["Anime","Manga Expression Study"],
+["Anime Characters","Gon Freecss"],
+["Anime Characters","Shinnosuke Nohara"],
+["Anime Characters","Zenitsu Agatsuma"],
+["Anime Characters","Shoto Todoroki"],
+["Anime Characters","Hawks"],
+["Anime Characters","Dabi"],
+["Anime Characters","Killua Zoldyck"],
+["Anime Characters","Izuku Midoriya (Deku)"],
+["Anime Characters","Aang"],
+["Anime Characters","Naruto Uzumaki"],
+["Anime Characters","Roronoa Zoro"],
+["Anime Characters","Natsu Dragneel"],
+["Anime Characters","Goku"],
+["Anime Characters","Vegeta"],
+["Anime Characters","Tanjiro Kamado"],
+["Anime Characters","Broly"],
+["Anime Characters","Goku Black"],
+["Anime Characters","Itachi Uchiha"],
+["Anime Characters","Katsuki Bakugo"],
+["Anime Characters","Sasuke Uchiha"],
+["Anime Characters","Kakashi Hatake"],
+["Anime Characters","Hisoka"],
+["Anime Characters","Monkey D. Luffy"],
+["Anime Characters","Goku Ultra Instinct"],
+["Nature","Wildflower"],["Nature","Rose Study"],["Nature","Sunflower"],["Nature","Potted Plant"],["Nature","Fern Leaves"],["Nature","Mushroom Pair"],["Nature","Oak Tree"],["Nature","Mountain View"],["Nature","Ocean Waves"],["Nature","Desert Cactus"],["Nature","Moon and Stars"],["Nature","Rainy Branch"],["Nature","Garden Tulips"],["Nature","Pine Forest"],["Nature","Lily Study"],["Nature","Autumn Leaves"],["Nature","Tiny Succulent"],["Nature","Cloud Study"],["Nature","Lotus Flower"],
+["Portraits","Quiet Profile"],["Portraits","Curly Hair"],["Portraits","Vintage Portrait"],["Portraits","Eyes Study"],["Portraits","Hands Study"],["Portraits","Smiling Face"],["Portraits","Classical Bust"],["Portraits","Woman in Hat"],["Portraits","Man in Profile"],["Portraits","Child Portrait"],["Portraits","Side Profile"],["Portraits","Expression Study"],["Portraits","Hair in Motion"],["Portraits","Face in Shadow"],["Portraits","Sketchbook Selfie"],["Portraits","Gentle Gaze"],["Portraits","Portrait with Flowers"],
+["Objects","Coffee Cup"],["Objects","Old Camera"],["Objects","Books and Tea"],["Objects","Glass Bottle"],["Objects","Desk Lamp"],["Objects","Pocket Watch"],["Objects","Sneaker Study"],["Objects","Acoustic Guitar"],["Objects","Bicycle Study"],["Objects","Ceramic Vase"],["Objects","Folded Fabric"],["Objects","Pencil and Paper"],["Objects","Window Still Life"],["Objects","Fruit Bowl"],["Objects","Tea Pot"],["Objects","Vintage Radio"],["Objects","Chair Study"],
+["Architecture","Old Cottage"],["Architecture","City Rooftops"],["Architecture","Arched Doorway"],["Architecture","Little Bookshop"],["Architecture","Stone Bridge"],["Architecture","Paris Balcony"],["Architecture","Japanese House"],["Architecture","Cafe Corner"],["Architecture","Garden Gate"],["Architecture","Church Tower"],["Architecture","Coastal Home"],["Architecture","Narrow Alley"],["Architecture","Window Details"],["Architecture","Modern Pavilion"],["Architecture","Mountain Cabin"],
+["Fantasy","Dragon Hatchling"],["Fantasy","Magic Mushroom"],["Fantasy","Moon Rabbit"],["Fantasy","Fairy House"],["Fantasy","Enchanted Tree"],["Fantasy","Tiny Wizard"],["Fantasy","Celestial Eye"],["Fantasy","Dream Castle"],["Fantasy","Star Whale"],["Fantasy","Mythical Bird"],["Fantasy","Crystal Garden"],["Fantasy","Cosmic Flower"]
+];
+const palettes = [
+  ["#f3e9d9","#292722","#c85c3b"],["#e8e1d5","#34302b","#7b8c70"],["#f0e4d8","#282622","#b28c54"],["#eee7dc","#39322d","#9b776b"],["#e9e4d7","#2c2b27","#687d82"]
+];
+function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)}
+function makeSketch(name, category, index){
+ const h=hash(name), p=palettes[h%palettes.length], accent=p[2], ink=p[1], bg=p[0];
+ let main="";
+ const jitter=(n)=>Math.round(Math.sin((h+n)*1.73)*10);
+ if(category==="Anime"){
+   main=`<g stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M105 137 L92 93 L126 108 L119 65 L151 91 L173 55 L190 94 L225 73 L215 115 L245 104 L220 151"/>
+   <path d="M115 135 Q105 80 160 78 Q216 80 205 138 L199 180 Q183 220 160 220 Q134 218 120 180Z"/>
+   <path d="M125 146 Q140 131 153 147 Q139 160 125 146Z M168 147 Q183 131 196 146 Q182 160 168 147Z"/>
+   <ellipse cx="140" cy="147" rx="5" ry="7" fill="${accent}" stroke="none"/><ellipse cx="181" cy="147" rx="5" ry="7" fill="${accent}" stroke="none"/>
+   <path d="M151 176 Q160 181 169 176 M155 190 Q160 194 165 190"/>
+   <path d="M119 128 Q139 119 154 130 M166 130 Q183 119 201 128" stroke-width="3"/>
+   <path d="M122 179 Q160 207 198 179 M131 211 Q160 232 189 211 M115 237 Q160 222 205 237" stroke-width="1.2"/>
+   <path d="M126 110 Q160 93 194 110" stroke-width="1.1"/>
+   </g>`;
+ } else if(category==="Human Faces"){
+   main=`<g stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M113 135 Q103 66 159 59 Q219 63 207 137 L199 178 Q182 215 160 217 Q137 213 121 178Z"/>
+   <path d="M119 123 Q136 111 153 124 M168 124 Q185 111 201 123" stroke-width="3"/>
+   <path d="M123 137 Q138 127 151 138 Q138 151 123 137Z M170 138 Q184 127 197 137 Q184 151 170 138Z"/>
+   <circle cx="138" cy="138" r="3" fill="${accent}" stroke="none"/><circle cx="183" cy="138" r="3" fill="${accent}" stroke="none"/>
+   <path d="M160 142 L153 167 L164 169 M145 185 Q160 194 176 184"/>
+   <path d="M117 107 Q136 84 159 96 Q185 83 204 107 M124 174 Q160 205 196 174" stroke-width="1.1"/>
+   <path d="M112 128 Q101 160 116 183 M208 128 Q219 160 204 183" stroke-width="1.1"/>
+   <path d="M136 202 Q160 218 184 202 M126 225 Q160 239 194 225" stroke-width="1.2"/>
+   </g>`;
+ } else if(category==="Human Sketches"){
+   main=`<g stroke="${ink}" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <circle cx="160" cy="93" r="29"/>
+   <path d="M135 91 Q134 60 160 62 Q186 60 186 91 M145 96 l8 0 M168 96 l8 0 M154 109 Q160 113 166 109"/>
+   <path d="M145 123 L135 143 L108 171 L119 183 L148 160 L150 202 L126 253 L141 260 L163 213 L179 260 L194 253 L173 202 L174 160 L202 183 L213 171 L185 143 L175 123"/>
+   <path d="M146 126 Q160 137 174 126 M149 144 L171 144 M150 160 L174 160 M151 201 L173 201" stroke-width="1.2"/>
+   <path d="M141 260 L132 282 L157 282 L163 213 M194 253 L202 282 L177 282" stroke-width="2"/>
+   <path d="M105 291 Q160 278 215 291 M115 299 Q160 290 205 299" stroke-width="1.1"/>
+   </g>`;
+ } else if(category==="Animals" || category==="Portraits"){
+   let face=category==="Animals" ? `<path d="M135 150 Q95 100 110 65 Q145 80 160 110 Q190 75 220 65 Q235 110 205 150" />` : `<path d="M122 122 Q110 60 160 55 Q220 55 218 125" />`;
+   main=`<g stroke="${ink}" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   ${face}<path d="M118 130 Q112 190 160 210 Q210 190 204 130 Q190 95 160 100 Q130 100 118 130Z"/>
+   <path d="M135 145 q8 -7 15 0 M174 145 q8 -7 15 0 M151 166 q9 8 18 0"/>
+   <path d="M120 128 l-25 -12 M121 140 l-28 0 M200 128 l25 -12 M199 140 l28 0"/>
+   <path d="M132 190 Q160 225 188 190 M145 210 Q160 232 175 210"/>
+   <path d="M105 100 Q85 160 110 200 M215 100 Q235 160 210 200" stroke-width="1.2"/>
+   <path d="M127 120 q12 -10 25 0 M168 120 q12 -10 25 0" stroke-width="1.2"/>
+   </g><circle cx="144" cy="145" r="3" fill="${accent}"/><circle cx="184" cy="145" r="3" fill="${accent}"/>`;
+ } else if(category==="Nature"){
+   main=`<g fill="none" stroke="${ink}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M160 235 Q148 175 165 105 M160 200 Q120 190 110 150 Q150 155 160 200 M162 170 Q195 155 205 115 Q170 125 162 170 M160 220 Q195 215 215 185 Q180 180 160 220"/>
+   <path d="M160 235 Q145 250 130 260 M160 235 Q178 247 195 260" stroke-width="1.2"/>
+   <circle cx="165" cy="95" r="25" stroke="${accent}" stroke-width="2"/><path d="M165 70 q-12 25 0 50 M140 95 q25 -12 50 0" stroke-width="1.2"/>
+   <path d="M85 270 Q160 255 235 270 M100 280 Q160 270 220 280" stroke-width="1.2"/></g>`;
+ } else if(category==="Architecture"){
+   main=`<g fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M70 245 L70 150 L160 85 L250 150 L250 245 Z"/><path d="M55 150 L160 70 L265 150"/><path d="M95 245 L95 180 Q95 155 120 155 Q145 155 145 180 L145 245 M175 175 L225 175 L225 215 L175 215 Z"/>
+   <path d="M85 145 L85 120 M105 130 L105 105 M125 112 L125 94 M195 112 L195 94 M215 130 L215 105 M235 145 L235 120" stroke-width="1.1"/>
+   <path d="M60 250 Q160 240 260 250 M80 260 Q160 252 240 260" stroke-width="1.2"/></g>`;
+ } else {
+   main=`<g fill="none" stroke="${ink}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M160 70 C110 95 95 145 130 175 C95 200 110 240 160 260 C210 240 225 200 190 175 C225 145 210 95 160 70Z"/>
+   <path d="M160 88 Q125 130 160 170 Q195 130 160 88 M130 175 Q160 195 190 175 M160 190 L160 245"/>
+   <circle cx="160" cy="150" r="16" stroke="${accent}"/><path d="M95 100 l-10 -12 M225 100 l10 -12 M90 220 l-15 4 M230 220 l15 4 M160 48 l0 -15" stroke-width="1.3"/>
+   <path d="M85 280 Q160 260 235 280" stroke-width="1.2"/></g>`;
+ }
+ let hatch="";
+ for(let i=0;i<7;i++){
+   const y=290+i*5;
+   hatch += `<path d="M${100+i*3} ${y} l${28+jitter(i)} -8 M${178+i*2} ${y+1} l${25+jitter(i+5)} -7" stroke="${ink}" stroke-width=".7" opacity=".35"/>`;
+ }
+ const bgMarks=`<g stroke="${accent}" opacity=".65" fill="none"><path d="M40 50 l10 -7 l-2 13 M260 65 l8 -7 l-2 13 M48 245 l8 -4 M260 250 l8 -5"/><circle cx="55" cy="90" r="2"/><circle cx="263" cy="125" r="2"/></g>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" role="img" aria-label="${name} sketch"><rect width="320" height="360" fill="${bg}"/><path d="M22 22 H298 V338 H22 Z" fill="none" stroke="${ink}" stroke-width=".8" opacity=".25"/>${bgMarks}<g transform="translate(${jitter(1)*.3} ${jitter(2)*.2})">${main}${hatch}</g><text x="160" y="322" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="${ink}" opacity=".7">SKETCHVERSE  ·  STUDY ${String(index+1).padStart(3,"0")}</text></svg>`;
+}
+const descriptions = {"Gon Freecss": "An energetic young hunter known for optimism, determination, and a strong connection to nature.", "Shinnosuke Nohara": "A playful, mischievous kid character study with bold expressions and lively energy.", "Zenitsu Agatsuma": "A dramatic anime-inspired portrait study focused on expressive eyes and dynamic hair.", "Shoto Todoroki": "A calm hero portrait study with a striking split-tone design concept.", "Hawks": "A confident winged-hero concept study with a sharp silhouette and relaxed expression.", "Dabi": "A moody, dramatic villain-inspired portrait study with angular shadows.", "Killua Zoldyck": "A cool-headed young adventurer concept with spiky hair and a focused gaze.", "Izuku Midoriya (Deku)": "A determined student-hero study emphasizing large expressive eyes and tousled hair.", "Aang": "A cheerful airbender-inspired character study with a peaceful, adventurous spirit.", "Naruto Uzumaki": "An upbeat ninja-hero portrait study with a bold, energetic expression.", "Roronoa Zoro": "A swordsman-inspired portrait concept with a composed gaze and strong shapes.", "Natsu Dragneel": "A fiery adventure-hero study with lively hair shapes and a fearless expression.", "Goku": "A martial-arts hero concept study featuring a determined expression and dramatic hair.", "Vegeta": "A proud warrior portrait study with sharp angles and a confident stare.", "Tanjiro Kamado": "A compassionate swordsman-inspired study with a focused, kind expression.", "Broly": "A powerful warrior concept study with a bold silhouette and intense energy.", "Goku Black": "A mysterious antagonist-inspired portrait study with a composed expression.", "Itachi Uchiha": "A thoughtful ninja portrait concept built around quiet intensity and shadow.", "Katsuki Bakugo": "A high-energy hero-student study with a fierce expression and spiky hair.", "Sasuke Uchiha": "A reserved, sharp-featured ninja-inspired portrait study.", "Kakashi Hatake": "A masked mentor character study with an observant eye and relaxed posture.", "Hisoka": "A theatrical anime-inspired portrait concept with a playful, mysterious mood.", "Monkey D. Luffy": "A cheerful pirate-adventure character study with an open, determined expression.", "Goku Ultra Instinct": "A focused, high-energy warrior study built around calm intensity and motion."};
+const data=subjects.map((s,i)=>({name:s[1],category:s[0],index:i,svg:makeSketch(s[1],s[0],i)}));
+const generalDescriptions = {
+ "Animals":"A gentle animal drawing study exploring silhouette, expression, and the rhythm of pencil lines.",
+ "Nature":"A nature-inspired study of organic shapes, texture, and calm composition.",
+ "Human Faces":"A face-drawing practice study focused on expression, proportions, and facial features.",
+ "Human Sketches":"A figure and gesture study exploring posture, movement, and body language.",
+ "Anime":"An original anime-inspired drawing exercise exploring expressive features and stylized shapes.",
+ "Anime Characters":"An original character-inspired sketch study. The character name is used for organization; this illustration is not official artwork.",
+ "Portraits":"A portrait practice study focusing on contour, facial expression, and tonal balance.",
+ "Objects":"A still-life sketch study focused on shape, light, and everyday details.",
+ "Architecture":"An architectural line study exploring structure, perspective, and decorative details.",
+ "Fantasy":"A fantasy-themed sketch study created to spark imaginative drawing ideas."
+};
+const grid=document.getElementById('galleryGrid'), search=document.getElementById('search'), category=document.getElementById('category'), sort=document.getElementById('sort'), empty=document.getElementById('empty');
+function render(){
+ let q=search.value.trim().toLowerCase(), c=category.value;
+ let list=data.filter(x=>(c==='all'||x.category===c)&&(`${x.name} ${x.category}`.toLowerCase().includes(q)));
+ if(sort.value==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
+ grid.innerHTML=list.map(x=>`<article class="art-card"><button class="card-open" type="button" data-index="${x.index}" aria-label="View details for ${x.name}"><div class="art-image">${x.svg}</div><div class="art-meta"><div><h3>${x.name}</h3><p>${x.category} · Open study ↗</p></div><span class="number">#${String(x.index+1).padStart(3,'0')}</span></div></button></article>`).join('');
+ grid.querySelectorAll('.card-open').forEach(btn=>btn.addEventListener('click',()=>openDetail(Number(btn.dataset.index))));
+ empty.style.display=list.length?'none':'block';
+}
+search.addEventListener('input',render);category.addEventListener('change',render);sort.addEventListener('change',render);render();
+
+function openDetail(index){
+ const item=data.find(x=>x.index===index); if(!item)return;
+ document.getElementById('detailArt').innerHTML=item.svg;
+ document.getElementById('detailCategory').textContent=item.category.toUpperCase()+" · SKETCH STUDY";
+ document.getElementById('detailTitle').textContent=item.name;
+ document.getElementById('detailDescription').textContent=descriptions[item.name] || generalDescriptions[item.category] || "An original sketch-style drawing study.";
+ document.getElementById('detailModal').classList.add('open');
+ document.body.style.overflow='hidden';
+ document.getElementById('modalClose').focus();
+}
+function closeDetail(){
+ document.getElementById('detailModal').classList.remove('open');
+ document.body.style.overflow='';
+}
+document.getElementById('modalClose').addEventListener('click',closeDetail);
+document.getElementById('detailModal').addEventListener('click',e=>{if(e.target.id==='detailModal')closeDetail()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
+document.getElementById('downloadSketch').addEventListener('click',()=>{
+ const svg=document.querySelector('#detailArt svg'); if(!svg)return;
+ const blob=new Blob([svg.outerHTML],{type:'image/svg+xml;charset=utf-8'});
+ const url=URL.createObjectURL(blob); const a=document.createElement('a');
+ a.href=url; a.download=(document.getElementById('detailTitle').textContent||'sketch').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.svg';
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+});
+document.getElementById('printSketch').addEventListener('click',()=>{
+ const title=document.getElementById('detailTitle').textContent;
+ const svg=document.querySelector('#detailArt svg');if(!svg)return;
+ const w=window.open('','_blank','width=800,height=900');
+ if(!w){showToast('Allow pop-ups to print this sketch.');return;}
+ w.document.write('<!doctype html><html><head><title>'+title+'</title><style>body{font-family:Georgia,serif;text-align:center;padding:20px}svg{width:min(90vw,650px);height:auto}</style></head><body><h1>'+title+'</h1>'+svg.outerHTML+'<script>window.onload=()=>window.print()<\/script></body></html>');
+ w.document.close();
+});
+function showToast(message){
+ const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');
+ setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
+document.getElementById('sketchFiles').addEventListener('change',e=>{
+ const box=document.getElementById('uploadPreview');box.innerHTML='';
+ [...e.target.files].filter(f=>f.type.startsWith('image/')).slice(0,30).forEach(file=>{
+  const figure=document.createElement('figure'),img=document.createElement('img'),cap=document.createElement('figcaption');
+  img.src=URL.createObjectURL(file);img.alt='Uploaded sketch preview';cap.textContent=file.name;
+  figure.append(img,cap);box.append(figure);
+ });
+ if(e.target.files.length){const t=document.getElementById('toast');t.textContent=`${Math.min(e.target.files.length,30)} sketch image(s) ready to preview`;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+});
+</script>
+</body>
+</html>

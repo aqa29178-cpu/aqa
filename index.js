@@ -60,7 +60,7 @@
 // let result= age>= 18? "vote kr skte ho ": "vote nhi ker skte";
 // console.log(result);
 // let username = "admin";
-// let password = "12345";
+// let password = "12348";
 
 // if (username === "admin" && password === "12345") {
 //     console.log("Login successful!");
@@ -227,11 +227,19 @@
 // for(i=1; i<=100; i++){
 //     if(i % 3===0)
 //         {
-//     console.log(i)
+//    console.log(i)
 //  }
 //  }
 
 
+// let sum = 2;
+
+// for ( i = 1; i <= 9; i++) {
+//     console.log(i);
+//     sum = sum *i;
+// }
+
+// console.log("Total Sum =", sum);
 // let sum = 1;
 
 // for ( i = 1; i <= 5; i++) {
@@ -240,11 +248,183 @@
 // }
 
 // console.log("Total Sum =", sum);
-let sum = 1;
 
-for ( i = 1; i <= 5; i++) {
-    console.log(i);
-    sum = sum *i;
+// let students =["Rahul","Amit","Priya", "Neha","Rohit"];
+// console.log(students);
+
+// let students = ["Rahul", "Priya", "Amit", "Neha"];
+
+// for (let student of students) {
+//     console.log(student);
+// }
+// let students = ["Rahul", "Priya", "Amit", "Neha"];
+
+// students.forEach(function(student) {
+//     console.log(student);
+// });
+// let marks = [40, 50, 60, 70, 80];
+
+// let updatedMarks = marks.map((mark) => {
+//     return mark + 5;
+// });
+
+// console.log(updatedMarks);
+// let prices = [100, 200, 300, 400];
+
+// let discountedPrices = prices.map((price) => {
+//     return price * 0.90;
+// });
+
+// console.log(discountedPrices);
+// let prices = [100, 200, 300];
+
+// let discountedPrices = prices.map(price => price * 0.90);
+
+// console.log(discountedPrices);
+
+// let price1 = 2500;
+// let quantity1 = 1;
+
+// let price2 = 3000;
+// let quantity2 = 1;
+
+// let total1 = price1 * quantity1;
+// let total2 = price2 * quantity2;
+
+// let totalAmount = total1 + total2;
+// let discount = 0;
+
+// if (totalAmount >= 5000) {
+//     discount = totalAmount * 20 / 100;
+// } else if (totalAmount >= 2000) {
+//     discount = totalAmount * 10 / 100;
+// } else {
+//     discount = 0;
+// }
+
+// let payableAmount = totalAmount - discount;
+
+// console.log("Product 1 Amount = ₹" + total1);
+// console.log("Product 2 Amount = ₹" + total2);
+// console.log("Total Amount = ₹" + totalAmount);
+// console.log("Discount = ₹" + discount);
+// console.log("Payable Amount = ₹" + payableAmount);
+
+
+// let num = Number(prompt("Enter a 3-digit number:"));
+// let num =391;
+
+// let last = num % 10;
+// let middle = Math.floor(num / 10) % 10;
+// let first = Math.floor(num / 100);
+
+// let reverse = last * 100 + middle * 10 + first;
+
+// console.log("Original Number = " + num);
+// console.log("Reverse Number = " + reverse);
+
+// let num =5;
+
+// let factorial = 1;
+// let result = "";
+
+// for (let i = num; i >= 1; i--) {
+//     factorial = factorial * i;
+
+//     result += i;
+
+//     if (i > 1) {
+//         result += " × ";
+//     }
+// }
+
+// console.log(result + " = " + factorial);
+// let marks = [35, 45, 60, 75, 90];
+
+// let passedMarks = marks.filter((mark) => {
+//     return mark >= 40;
+// });
+
+// console.log(passedMarks);
+
+// let marks=[33, 45, 60, 75, 90, 32, 87, 93, 36];
+// console.log(marks);
+// let passedmarks=marks.filter((mark)=>{
+//     return mark>=40
+// })
+// console.log(passedmarks);
+
+
+// let num=[33, 45, 60, 75, 90, 32, 87, 93, 36];
+// let newnum= [];
+// for(let i=0;i<num.length;i++){
+//     if(num[i]%2===0){
+//        newnum.push(num[i] );
+     
+             
+//  //  console.log(newnum);
+//     }
+// }
+// console.log(newnum)
+
+//  let marks=[33, 45, 60, 75, 90, 32, 87, 93, 36];
+// console.log(marks);
+// let passedmarks=marks.filter((mark)=>{
+//     return mark>=40
+// })
+// console.log(passedmarks);
+// function file(a){
+//     console.log(a % 2 === 0 ? "Even" : "Odd");
+// }
+// file(8);
+
+// function hello(a,b){
+    
+// let price1 = a;
+// let quantity1 = 1;
+
+// let price2 = b;
+// let quantity2 = 1;
+
+// let total1 = price1 * quantity1;
+// let total2 = price2 * quantity2;
+
+// let totalAmount = total1 + total2;
+// let discount = 0;
+
+// if (totalAmount >= 5000) {
+//     discount = totalAmount * 20 / 100;
+// } else if (totalAmount >= 2000) {
+//     discount = totalAmount * 10 / 100;
+// } else {
+//     discount = 0;
+// }
+
+// let payableAmount = totalAmount - discount;
+
+// console.log("Product 1 Amount = ₹" + total1);
+// console.log("Product 2 Amount = ₹" + total2);
+// console.log("Total Amount = ₹" + totalAmount);
+// console.log("Discount = ₹" + discount);
+// console.log("Payable Amount = ₹" + payableAmount);
+// }
+//  hello (5000,6555)
+
+// function hii(a){
+//     console.log(a.length >= 8 ? "it is valid" : "it is not valid");
+// }
+
+// hii("12345678");
+
+
+// function kha(...a){
+// let result=a.map((num)=>num*2);
+// console.log(result);
+// }
+// kha(5 , 10 , 15 , 20);
+
+function kha(...a){
+let result=a.map((num)=>num % 2===0? "Even":"Odd");
+console.log(result);
 }
-
-console.log("Total Sum =", sum);
+kha(5 , 10 , 15 , 20);

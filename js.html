@@ -10,7 +10,7 @@
     <h1>JavaScript Practice Programs</h1>
     <p>Press F12 to see the output in the Console.</p>
 
-    <script>
+    
         // let a = Number(prompt("Enter first number:"));
         // let b = Number(prompt("Enter second number:"));
         // let c = Number(prompt("Enter third number:"));
@@ -39,7 +39,204 @@
 // } else {
 //   console.log("Number has")
 // }
+
+    <!-- <h1>Student List Manager</h1>
+
+    <div class="input-group">
+        <input
+            type="text"
+            id="studentName"
+            placeholder="Enter student name"
+        >
+
+        <button onclick="addStudent()">Add</button>
+    </div>
+
+    <p id="message"></p>
+
+    <h3>Students: <span id="count">0</span></h3>
+
+    <ul id="studentList"></ul>
+
+    <script>
+        let students = [];
+
+        function displayStudents() {
+            let list = document.getElementById("studentList");
+            let count = document.getElementById("count");
+
+            list.innerHTML = "";
+
+            for (let i = 0; i < students.length; i++) {
+                let li = document.createElement("li");
+                let name = document.createElement("span");
+                let button = document.createElement("button");
+
+                name.textContent = students[i];
+
+                button.textContent = "Remove";
+                button.className = "remove-btn";
+
+                button.addEventListener("click", function () {
+                    removeStudent(i);
+                });
+
+                li.appendChild(name);
+                li.appendChild(button);
+                list.appendChild(li);
+            }
+
+            count.textContent = students.length;
+        }
+
+        function addStudent() {
+            let input = document.getElementById("studentName");
+            let message = document.getElementById("message");
+            let name = input.value.trim();
+
+            if (name === "") {
+                message.textContent = "Please enter a student name.";
+                return;
+            }
+
+            students.push(name);
+
+            input.value = "";
+            message.textContent = "Student added successfully.";
+
+            displayStudents();
+        }
+
+        function removeStudent(index) {
+            students.splice(index, 1);
+
+            document.getElementById("message").textContent =
+                "Student removed successfully.";
+
+            displayStudents();
+        }
+
+        displayStudents();
+    
+    </script> -->
+    
+    
+
+
+    <!-- <h1>Student Marks Manager</h1>
+
+    <div class="controls">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search student by name"
+        >
+
+        <button onclick="showAllStudents()">All Students</button>
+
+        <button onclick="showPassedStudents()">Passed Students</button>
+
+        <button onclick="searchStudent()">Search</button>
+    </div>
+
+    <p id="message"></p>
+
+    <div id="studentList"></div>
+
+    <script>
+        const students = [
+            { id: 101, name: "Rahul", marks: 85 },
+            { id: 102, name: "Priya", marks: 28 },
+            { id: 103, name: "Amit", marks: 67 },
+            { id: 104, name: "Neha", marks: 92 },
+            { id: 105, name: "Rohit", marks: 30 }
+        ];
+
+        function displayStudents(studentArray) {
+            const list = document.getElementById("studentList");
+            const message = document.getElementById("message");
+
+            list.innerHTML = "";
+
+            if (studentArray.length === 0) {
+                message.textContent = "No matching students found.";
+                return;
+            }
+
+            message.textContent =
+                "Students found: " + studentArray.length;
+
+            const studentCards = studentArray.map(student => {
+                const percentage = (student.marks / 100) * 100;
+
+                const status = student.marks >= 33
+                    ? "Pass"
+                    : "Fail";
+
+                return `
+                    <div class="student">
+                        <h3>${student.name}</h3>
+                        <p>Registration ID: ${student.id}</p>
+                        <p>Marks: ${student.marks}/100</p>
+                        <p>Percentage: ${percentage.toFixed(2)}%</p>
+                        <p class="status">Result: ${status}</p>
+                    </div>
+                `;
+            });
+
+            list.innerHTML = studentCards.join("");
+        }
+
+        function showAllStudents() {
+            displayStudents(students);
+        }
+
+        function showPassedStudents() {
+            const passedStudents = students.filter(
+                student => student.marks >= 33
+            );
+
+            displayStudents(passedStudents);
+        }
+
+        function searchStudent() {
+            const searchValue = document
+                .getElementById("searchInput")
+                .value.trim()
+                .toLowerCase();
+
+            const student = students.find(
+                student => student.name.toLowerCase() === searchValue
+            );
+
+            if (student) {
+                displayStudents([student]);
+            } else {
+                displayStudents([]);
+            }
+        }
+
+        showAllStudents();
+    </script> -->
+
+
+
+<script>
+    let num = Number(prompt("Enter a 3-digit number:"));
+
+let last = num % 10;
+let middle = Math.floor(num / 10) % 10;
+let first = Math.floor(num / 100);
+
+let reverse = last * 100 + middle * 10 + first;
+
+console.log("Original Number = " + num);
+console.log("Reverse Number = " + reverse);
     </script>
+
+
+
+
 
 
 </body>
