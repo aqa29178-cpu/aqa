@@ -1,246 +1,167 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JavaScript Practice</title>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>classList + Add & Remove Element Program</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 24px;
+        background-color: #f8fafc;
+        color: #0f172a;
+      }
 
-    <h1>JavaScript Practice Programs</h1>
-    <p>Press F12 to see the output in the Console.</p>
-    <script>
-        const heading = document.querySelector("#h1");
-    </script>
+      .add-box {
+        display: flex;
+        gap: 8px;
+        max-width: 340px;
+        margin-bottom: 12px;
+      }
 
-    
-        // let a = Number(prompt("Enter first number:"));
-        // let b = Number(prompt("Enter second number:"));
-        // let c = Number(prompt("Enter third number:"));
+      input {
+        flex: 1;
+        padding: 8px 10px;
+        border: 1px solid #94a3b8;
+        border-radius: 5px;
+        font-size: 14px;
+      }
 
-        // if (a >= b && a >= c) {
-        //     console.log("Greatest number is: " + a);
-        // } else if (b >= a && b >= c) {
-        //     console.log("Greatest number is: " + b);
-        // } else {
-        //     console.log("Greatest mnuber is: " + c);
-        // }
-        // let num = Math.abs(Number(prompt("Enter a number:")));
-    
-//         let num = Number(prompt("Enter first number:"));
+      ul {
+        list-style: none;
+        padding: 0;
+        max-width: 340px;
+      }
 
-// if (num < 10) {
-//   console.log("1 digit");
-// } else if (num < 100) {
-//   console.log("2 digits");
-// } else if (num < 1000) {
-//   console.log("3 digits");
-// } else if (num < 10000) {
-//   console.log("4 digits");
-// } else if (num < 100000) {
-//   console.log("5 digits");
-// } else {
-//   console.log("Number has")
-// }
+      .subject {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 14px;
+        margin: 6px 0;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background-color: #ffffff;
+        transition: all 0.2s ease;
+      }
 
-    <!-- <h1>Student List Manager</h1>
+      .active-subject {
+        background-color: #2563eb;
+        color: #ffffff;
+        border-color: #1d4ed8;
+        font-weight: bold;
+      }
 
-    <div class="input-group">
-        <input
-            type="text"
-            id="studentName"
-            placeholder="Enter student name"
-        >
+      .completed-subject {
+        background-color: #dcfce7;
+        color: #166534;
+        border-color: #22c55e;
+        text-decoration: line-through;
+      }
 
-        <button onclick="addStudent()">Add</button>
+      .remove-btn {
+        background-color: #ef4444;
+        color: #ffffff;
+        border: none;
+        border-radius: 4px;
+        padding: 4px 8px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+
+      .remove-btn:hover {
+        background-color: #dc2626;
+      }
+
+      .controls {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        max-width: 420px;
+      }
+
+      button {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 5px;
+        background-color: #334155;
+        color: white;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #1e293b;
+      }
+
+      #status-text {
+        margin-top: 14px;
+        font-size: 14px;
+        color: #475569;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2 id="class-title">Subjects</h2>
+
+    <div class="add-box">
+      <input
+        type="text"
+        id="new-subject-input"
+        placeholder="Enter new subject (e.g. Node.js)"
+      />
+      <button id="add-btn">Add Subject</button>
     </div>
 
-    <p id="message"></p>
-
-    <h3>Students: <span id="count">0</span></h3>
-
-    <ul id="studentList"></ul>
-
-    <script>
-        let students = [];
-
-        function displayStudents() {
-            let list = document.getElementById("studentList");
-            let count = document.getElementById("count");
-
-            list.innerHTML = "";
-
-            for (let i = 0; i < students.length; i++) {
-                let li = document.createElement("li");
-                let name = document.createElement("span");
-                let button = document.createElement("button");
-
-                name.textContent = students[i];
-
-                button.textContent = "Remove";
-                button.className = "remove-btn";
-
-                button.addEventListener("click", function () {
-                    removeStudent(i);
-                });
-
-                li.appendChild(name);
-                li.appendChild(button);
-                list.appendChild(li);
-            }
-
-            count.textContent = students.length;
-        }
-
-        function addStudent() {
-            let input = document.getElementById("studentName");
-            let message = document.getElementById("message");
-            let name = input.value.trim();
-
-            if (name === "") {
-                message.textContent = "Please enter a student name.";
-                return;
-            }
-
-            students.push(name);
-
-            input.value = "";
-            message.textContent = "Student added successfully.";
-
-            displayStudents();
-        }
-
-        function removeStudent(index) {
-            students.splice(index, 1);
-
-            document.getElementById("message").textContent =
-                "Student removed successfully.";
-
-            displayStudents();
-        }
-
-        displayStudents();
-    
-    </script> -->
-    
-    
-
-
-    <!-- <h1>Student Marks Manager</h1>
+    <ul id="subject-list">
+      <li class="subject">
+        <span>HTML</span><button class="remove-btn">×</button>
+      </li>
+      <li class="subject">
+        <span>CSS</span><button class="remove-btn">×</button>
+      </li>
+      <li class="subject">
+        <span>JavaScript</span><button class="remove-btn">×</button>
+      </li>
+      <li class="subject">
+        <span>React</span><button class="remove-btn">×</button>
+      </li>
+    </ul>
 
     <div class="controls">
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="Search student by name"
-        >
-
-        <button onclick="showAllStudents()">All Students</button>
-
-        <button onclick="showPassedStudents()">Passed Students</button>
-
-        <button onclick="searchStudent()">Search</button>
+      <button id="toggle-btn">Toggle Highlight</button>
+      <button id="complete-btn">Mark Completed (add)</button>
+      <button id="replace-btn">Replace Completed to Active</button>
+      <button id="reset-btn">Clear All (remove)</button>
     </div>
 
-    <p id="message"></p>
-
-    <div id="studentList"></div>
+    <p id="status-text">Highlighted count: 0 / 4</p>
 
     <script>
-        const students = [
-            { id: 101, name: "Rahul", marks: 85 },
-            { id: 102, name: "Priya", marks: 28 },
-            { id: 103, name: "Amit", marks: 67 },
-            { id: 104, name: "Neha", marks: 92 },
-            { id: 105, name: "Rohit", marks: 30 }
-        ];
+      const newText = document.getElementById("new-subject-input");
+      const subjectList = document.getElementById("subject-list");
+      const addbtn = document.getElementById("add-btn");
+      const removebtn=document.querySelector(".remove-btn")
 
-        function displayStudents(studentArray) {
-            const list = document.getElementById("studentList");
-            const message = document.getElementById("message");
-
-            list.innerHTML = "";
-
-            if (studentArray.length === 0) {
-                message.textContent = "No matching students found.";
-                return;
-            }
-
-            message.textContent =
-                "Students found: " + studentArray.length;
-
-            const studentCards = studentArray.map(student => {
-                const percentage = (student.marks / 100) * 100;
-
-                const status = student.marks >= 33
-                    ? "Pass"
-                    : "Fail";
-
-                return `
-                    <div class="student">
-                        <h3>${student.name}</h3>
-                        <p>Registration ID: ${student.id}</p>
-                        <p>Marks: ${student.marks}/100</p>
-                        <p>Percentage: ${percentage.toFixed(2)}%</p>
-                        <p class="status">Result: ${status}</p>
-                    </div>
-                `;
-            });
-
-            list.innerHTML = studentCards.join("");
-        }
-
-        function showAllStudents() {
-            displayStudents(students);
-        }
-
-        function showPassedStudents() {
-            const passedStudents = students.filter(
-                student => student.marks >= 33
-            );
-
-            displayStudents(passedStudents);
-        }
-
-        function searchStudent() {
-            const searchValue = document
-                .getElementById("searchInput")
-                .value.trim()
-                .toLowerCase();
-
-            const student = students.find(
-                student => student.name.toLowerCase() === searchValue
-            );
-
-            if (student) {
-                displayStudents([student]);
-            } else {
-                displayStudents([]);
-            }
-        }
-
-        showAllStudents();
-    </script> -->
+      addbtn.addEventListener("click", () => {
+        console.log("Clicked");
+        const newlist = document.createElement("li");
+        const span=document.createElement("span");
+        const button=document.classList(".remove-btn");
+        span.appendChild(span);
+        button.appendChild(newlist);
 
 
-<!-- 
-<script>
-    let num = Number(prompt("Enter a 3-digit number:"));
+        const value = newText.value;
+        console.log(value);
 
-let last = num % 10;
-let middle = Math.floor(num / 10) % 10;
-let first = Math.floor(num / 100);
-
-let reverse = last * 100 + middle * 10 + first;
-
-console.log("Original Number = " + num);
-console.log("Reverse Number = " + reverse);
+        newlist.textContent = value;
+        subjectList.appendChild(newlist);
+      });
+     
+      removebtn.addEventListener("click", () => {
+        console.log("Clicked");
+      });
     </script>
-
-
-
-
-
-
-</body>
-</html> -->
+  </body>
+</html>
