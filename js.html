@@ -141,14 +141,14 @@
       const newText = document.getElementById("new-subject-input");
       const subjectList = document.getElementById("subject-list");
       const addbtn = document.getElementById("add-btn");
-      const removebtn=document.querySelector(".remove-btn")
+      const removebtn=document.querySelector("remove-btn")
 
       addbtn.addEventListener("click", () => {
         console.log("Clicked");
         const newlist = document.createElement("li");
         const span=document.createElement("span");
-        const button=document.classList(".remove-btn");
-        span.appendChild(span);
+        // const button=document.classList("remove-btn");
+        // span.appendChild(span);
         button.appendChild(newlist);
 
 
@@ -157,11 +157,68 @@
 
         newlist.textContent = value;
         subjectList.appendChild(newlist);
-      });
-     
-      removebtn.addEventListener("click", () => {
-        console.log("Clicked");
-      });
+      
+      //  const subjectName = newSubjectInput.value.trim();
+            // if (subjectName === "") return;
+
+            // const newLi = document.createElement("li");
+
+            const nameSpan = document.createElement("span");
+            nameSpan.textContent = subjectName;
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "×";
+            deleteBtn.classList.add("remove-btn");
+
+            newLi.appendChild(nameSpan);
+            newLi.appendChild(deleteBtn);
+            subjectList.appendChild(newlist);
+
+           
+
+               });
+subjectList.addEventListener("click", (event) => {
+            if (event.target.classList.contains("remove-btn")) {
+                const RemovenewList = event.target.closest(".subject");
+                if (RemovenewList) {
+                    Removeli.remove();
+                }
+            }
+        });
+
+
+
     </script>
   </body>
 </html>
+<!-- <button onclick="showMessage()">Click Me</button>
+
+<script>
+    function showMessage() {
+        alert("Welcome to JavaScript!");
+    }
+</script> -->
+
+<!-- <button id="myButton">Click Me</button>
+
+<script>
+    let button = document.getElementById("myButton");
+
+    button.addEventListener("click", function() {
+        alert("Button Clicked!");
+    });
+</script> -->
+<!-- <div height="200" width="200">
+  <img src="imagesss.jpg" id="mImage" alt="Image" >
+</div>
+<button id="mButton">Click Me</button>
+
+<script>
+  let button= document.getElementById("mButton");
+button.addEventListener("click", ()=>{
+  let image=document.getElementById("mImage");
+  image.src="images (1).jpg";
+
+})
+</script> -->
+
