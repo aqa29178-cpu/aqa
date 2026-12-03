@@ -11,23 +11,54 @@
 
 // export default App;
 
-function Header() {
-  return <h1>Welcome to My Website</h1>;
-}
+// function Header() {
+//   return <h1>Welcome to My Website</h1>;
+// }
 
-function Footer() {
-  return <p>This is my website footer .</p>;
+// function Footer() {
+//   return <p>This is my website footer .</p>;
+// }
+
+// function App() {
+//   return (
+//     <div>
+//       <Header />
+//       <h2>Hello React!</h2>
+//       <Footer />
+//     </div>
+//   );
+// }
+
+// export default App;
+
+function Student(props) {
+  return (
+    <div>
+      <h2>Student Name: {props.name}</h2>
+      <p>Course: {props.course}</p>
+    </div>
+  );
 }
 
 function App() {
   return (
     <div>
-      <Header />
-      <h2>Hello React!</h2>
-      <Footer />
+      <Student name="Rahul" course="BCA" />
+      <Student name="Priya" course="MCA" />
+      <Student name="Amit" course="B.Tech" />
     </div>
   );
 }
 
 export default App;
+function Student({ name, course }) {
+  return (
+    <div>
+      <h2>{name}</h2>
+      <p>{course}</p>
+    </div>
+  );
+}
+
+
 

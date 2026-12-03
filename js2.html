@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1>Calculator</h1>
+  <div id="inputbox">
+    <input type="number" id="num1" placeholder="0">
+    <button id="add">+</button>
+    <button id="subtract">-</button>
+    <button id="reset">reset</button>
+
+  </div>
+<script>
+  const num1 = document.getElementById("num1");
+  const addButton=document.getElementById("add");
+  const subtractButton=document.getElementById("subtract");
+  const reset=document.getElementById("reset");
+
+  addButton.addEventListener("click",()=>{
+    console.log("Clicked");
+document.getElementById("num1").value++;
+  });
+  subtractButton.addEventListener("click",()=>{
+    console.log("Clicked");
+document.getElementById("num1").value--;
+  });
+ reset.addEventListener("click",()=>{
+    console.log("Clicked");
+document.getElementById("num1").value=0;
+  });
+  
+
+
+    </script>
+</body>
+</html>

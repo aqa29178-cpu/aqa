@@ -1,4 +1,4 @@
-<!doctype html>
+<!-- <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -55,6 +55,7 @@
         background-color: #dcfce7;
         color: #166534;
         border-color: #22c55e;
+     
         text-decoration: line-through;
       }
 
@@ -135,62 +136,74 @@
       <button id="reset-btn">Clear All (remove)</button>
     </div>
 
-    <p id="status-text">Highlighted count: 0 / 4</p>
+    <p id="status-text">Highlighted count: 0 / 4</p> -->
 
-    <script>
+    <!-- <script>
       const newText = document.getElementById("new-subject-input");
       const subjectList = document.getElementById("subject-list");
       const addbtn = document.getElementById("add-btn");
-      const removebtn=document.querySelector("remove-btn")
+      const removebtn = document.querySelector("remove-btn");
 
       addbtn.addEventListener("click", () => {
         console.log("Clicked");
         const newlist = document.createElement("li");
-        const span=document.createElement("span");
-        // const button=document.classList("remove-btn");
-        // span.appendChild(span);
-        button.appendChild(newlist);
-
+        const spanText = document.createElement("span");
+        const deleteBtn = document.createElement("button");
 
         const value = newText.value;
         console.log(value);
+        spanText.textContent = value;
+        console.log(spanText);
+        deleteBtn.textContent = "×";
 
-        newlist.textContent = value;
-        subjectList.appendChild(newlist);
-      
-      //  const subjectName = newSubjectInput.value.trim();
-            // if (subjectName === "") return;
+        newlist.classList.add("subject");
+        deleteBtn.classList.add("remove-btn");
 
-            // const newLi = document.createElement("li");
+        newlist.appendChild(spanText);
+        newlist.appendChild(deleteBtn);
 
-            const nameSpan = document.createElement("span");
-            nameSpan.textContent = subjectName;
-
-            const deleteBtn = document.createElement("button");
-            deleteBtn.textContent = "×";
-            deleteBtn.classList.add("remove-btn");
-
-            newLi.appendChild(nameSpan);
-            newLi.appendChild(deleteBtn);
-            subjectList.appendChild(newlist);
-
-           
-
-               });
-subjectList.addEventListener("click", (event) => {
-            if (event.target.classList.contains("remove-btn")) {
-                const RemovenewList = event.target.closest(".subject");
-                if (RemovenewList) {
-                    Removeli.remove();
-                }
-            }
-        });
+        subjectList.appendChild(newlist); -->
 
 
 
+
+
+        <!-- // const button=document.classList("remove-btn");
+        // span.appendChild(span);
+        // button.appendChild(newlist);
+
+        
+
+        // newlist.textContent = value;
+        // subjectList.appendChild(newlist);
+
+        //  const subjectName = newSubjectInput.value.trim();
+        // if (subjectName === "") return;
+
+        // const newLi = document.createElement("li");
+
+        // const nameSpan = document.createElement("span");
+        // nameSpan.textContent = subjectName;
+
+        // const deleteBtn = document.createElement("button");
+        // deleteBtn.textContent = "×";
+        // deleteBtn.classList.add("remove-btn");
+
+        // newLi.appendChild(nameSpan);
+        // newLi.appendChild(deleteBtn);
+        // subjectList.appendChild(newlist);
+      });
+      subjectList.addEventListener("click", (event) => {
+        if (event.target.classList.contains("remove-btn")) {
+          const RemovenewList = event.target.closest(".subject");
+          if (RemovenewList) {
+            RemovenewList.remove();
+          }
+        } -->
+      <!-- });
     </script>
   </body>
-</html>
+</html> -->
 <!-- <button onclick="showMessage()">Click Me</button>
 
 <script>
@@ -209,16 +222,49 @@ subjectList.addEventListener("click", (event) => {
     });
 </script> -->
 <!-- <div height="200" width="200">
-  <img src="imagesss.jpg" id="mImage" alt="Image" >
+  <img src="imagesss.jpg" id="mImage" alt="Image" />
 </div>
 <button id="mButton">Click Me</button>
 
 <script>
-  let button= document.getElementById("mButton");
-button.addEventListener("click", ()=>{
-  let image=document.getElementById("mImage");
-  image.src="images (1).jpg";
-
-})
+  let button = document.getElementById("mButton");
+  button.addEventListener("click", () => {
+    let image = document.getElementById("mImage");
+    image.src = "images (1).jpg";
+  });
 </script> -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1>Calculator</h1>
+  <div id="inputbox">
+    <input type="number" id="num1" placeholder="0">
+    <button id="add">+</button>
+    <button id="subtract">-</button>
+    <button id="reset">reset</button>
+
+  </div>
+<script>
+  const num1 = document.getElementById("num1");
+  const addButton=document.getElementById("add");
+  const subtractButton=document.getElementById("subtract");
+
+  addButton.addEventListener("click",()=>{
+    console.log("Clicked");
+    let value=addButton.value;
+        for(let i=num1;i<num1;i++)
+
+    // let result=value+1;
+    // console.log(result);
+    // num1.value=result;
+  });
+    </script>
+</body>
+</html> -->
 

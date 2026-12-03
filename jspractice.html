@@ -1,0 +1,52 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+#class{
+  border:1px solid black;
+  hight:500px;
+  width:700px;
+  
+}
+  </style>
+</head>
+<body id="body">
+  <div id="class">
+    <h1>
+      hello world
+    </h1>
+    <button id="red">red</button>
+    <button id="blue">blue</button>
+    <button id="green">green</button>
+  </div>
+</body>
+<script>
+const red=document.getElementById("red");
+const blue=document.getElementById("blue");
+const green=document.getElementById("green");
+const body=document.getElementById("body");
+
+red.addEventListener("click", () => {
+    document.getElementById("body").style.backgroundColor="red";
+});
+blue.addEventListener("click", () => {
+    document.getElementById("body").style.backgroundColor="blue";
+});
+green.addEventListener("click", () => {
+    document.getElementById("body").style.backgroundColor="green";
+});
+</script>
+</html>
+
+
+
+
+
+
+
