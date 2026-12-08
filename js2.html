@@ -1,4 +1,97 @@
-<!DOCTYPE html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style></style>
+  </head>
+  <body>
+    <div
+      id="container"
+      style="
+        border: 1px solid black;
+        width: 600px;
+        height: 300px;
+        margin: 0 auto;
+        text-align: center;
+      "
+    >
+      <h2>Gusse the number between 1 to 100</h2>
+      <input
+        type="number"
+        id="input"
+        placeholder="Enter number between 1 to 100"
+      />
+      <button id="btn">btn</button>
+      <p id="message"></p>
+      <p>attempts: <span id="attempts">0</span></p>
+      <p>input <span id="input-value">0</span></p>
+      <button id="reset">reset</button>
+    </div>
+  </body>
+  <script>
+    const input = document.getElementById("input");
+    const btn = document.getElementById("btn");
+    const message = document.getElementById("message");
+    const attempts = document.getElementById("attempts");
+    const inputValue = document.getElementById("input-value");
+    const reset = document.getElementById("reset");
+
+    const randomnumber = Math.floor(Math.random() * 100) + 1;
+    console.log(randomnumber);
+    const previous = Number(input.value);
+
+    const previousGuesses = [];
+    
+
+    btn.addEventListener("click", () => {
+      //  input.addEventListener("keydown", (event) => {
+      //       if (event.key === "Enter") {
+      //           checkGuess();
+      //       }
+        
+
+      // console.log("Clicked");
+      // const userInput = input.value;
+      // inputValue.textContent = userInput;
+      //  if (input === randomnumber) {
+      //           message.textContent = `🎉 Correct! Number ${randomnumber} tha (${attempts} attempts).`;
+      //           message.style.color = "green";
+      //           btn.disabled = true;
+      //           input.disabled = true;
+      //       } else if (userInput < randomnumber) {
+      //           message.textContent = "Too Low! Thoda bada number try karein.";
+      //           message.style.color = "#2563eb";
+      //       } else {
+      //           message.textContent = "Too High! Thoda chhota number try karein.";
+      //           message.style.color = "#dc2626";
+      //       }
+
+      if (input.value < randomnumber) {
+        message.textContent = "number chota hai ";
+      } else if (input.value > randomnumber) {
+        message.textContent = "number bada hai ";
+      } else if (input.value == randomnumber) {
+        message.textContent = "Good";
+         btn.disabled = true;
+                input.disabled = true;
+      }
+
+      const currentattempts = parseInt(attempts.textContent) + 1;
+      attempts.textContent = currentattempts;
+      // previous.push(previousGuesses);
+      previousGuesses.push(input.value);
+      inputValue.textContent = previousGuesses.join(", ");
+
+      // prevGuessesEl.textContent = previousGuesses.join(", ");
+    });
+    reset.addEventListener("click", () => {
+      const resetbtn = (input.value = 0);
+    });
+  </script>
+</html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -37,4 +130,4 @@ document.getElementById("num1").value=0;
 
     </script>
 </body>
-</html>
+</html> -->
