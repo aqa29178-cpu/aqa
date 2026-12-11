@@ -28,90 +28,87 @@
   <body>
     <div id="container">
       <div id="calculatr">
-        <input type="input" id="inputbox" placeholder="0" accept="numbers" />
-        <button id="ac">AC</button>
-        <button id="plus">+</button>
-        <button id="minus">-</button>
-        <button id="divide">÷</button>
-
-        <button id="1">1</button>
-        <button id="2">2</button>
-        <button id="3">3</button>
-        <button id="multiply">×</button>
-
-        <button id="4">4</button>
-        <button id="5">5</button>
-        <button id="6">6</button>
-        <button id="decimal">.</button>
-
-        <button id="7">7</button>
-        <button id="8">8</button>
-        <button id="9">9</button>
-            <button id="result">=</button>
-
-        <button id="0">0</button>
+            <input type="text" id="inputbox">
+        
+          <button class="AC">AC</button>
+          <button class="delete">DEL</button>
+          <button class="operator">%</button>
+          <button class="operator">/</button>
+          <button class="number" id="number">7</button>
+          <button class="number" id="number">9</button>
+          <button class="number" id="number">8</button>
+          <button class="operator">*</button>
+          <button class="number" id="number">4</button>
+          <button class="number" id="number">5</button>
+          <button class="number" id="number">6</button>
+          <button class="operator">-</button>
+          <button class="number" id="number">1</button>
+          <button class="number" id="number">2</button>
+          <button class="number" id="number">3</button>
+          <button class="operator">+</button>
+          <button class="number" id="number">0</button>
+          <button class="number" id="number">.</button>
+          <button id="result">=</button>
+          <button class="operator">^</button>
+       
       </div>
     </div>
   </body>
   <script>
     const inputbox = document.getElementById("inputbox");
-    const ac = document.getElementById("ac");
-    const plus = document.getElementById("plus");
-    const minus = document.getElementById("minus");
-    const multiply = document.getElementById("multiply");
-    const divide = document.getElementById("divide");
-    const equals = document.getElementById("equals");
-    const decimal = document.getElementById("decimal");
-    const one = document.getElementById("1");
-    const two = document.getElementById("2");
-    const three = document.getElementById("3");
-    const four = document.getElementById("4");
-    const five = document.getElementById("5");
-    const six = document.getElementById("6");
-    const seven = document.getElementById("7");
-    const eight = document.getElementById("8");
-    const nine = document.getElementById("9");
-    const zero = document.getElementById("0");
+
     const button = document.querySelectorAll("button");
 
-    let num1 = " ";
-    let num2 = " ";
-    let oprater = " ";
+    let num1 = "";
+    let num2 = "";
+    let oprater = "";
 
     button.forEach(button => {
       button.addEventListener("click", () => {
         console.log("Cliked");
         const value = button.innerText;
         console.log(value);
-        inputbox.value = value;
+        inputbox.value += value;
+        console.log("input", inputbox.value);
 
-        if (button.id === 'result') {
-          console.log(button);
+        if (button.classList.contains("operator")) {
+          if (num1 !== "") {
+            oprater = value;
+            console.log(oprater);
+            inputbox.value = num1 + oprater;
+          }
+        } else if (button.id === "result") {
           if (num1 !== "" && num2 !== "" && oprater !== "") {
             const a = Number(num1);
             const b = Number(num2);
             let ans = 0;
+
             if (oprater === "+") ans = a + b;
             if (oprater === "-") ans = a - b;
             if (oprater === "*") ans = a * b;
             if (oprater === "/") ans = a / b;
-         
-          
 
             inputbox.value = ans;
+
+            console.log("input", inputbox.value);
             num1 = String(ans);
             num2 = "";
             oprater = "";
-          } else {
-            if (oprater === "") {
-              num1 += value;
-            } else {
-              num2 += value;
-            }
-            inputbox.value += value;
           }
+          else {
+                if (oprater === '') {
+                    num1 += value;
+                } else {
+                    num2 += value;
+                }
+                display.value += value;
+            } 
         }
       });
     });
+
+
+
+    
   </script>
 </html>
