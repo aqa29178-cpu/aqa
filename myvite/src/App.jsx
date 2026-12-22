@@ -36,44 +36,138 @@
 
 // export default App
 
-import Product from "./component/add";
-import hero from './assets/hero.png'
+// import { useState } from 'react'
+
+import Header from "./components/Header"
+import Hero from "./components/Hero"
+import Services from "./components/Services"
+import Product from ./components/add
+import Footer from './components/Footer'
+
 import './App.css'
 
 function App() {
 
+  const [cart, setCart] = useState(0)
+
+  const services = [
+    {
+      icon: "🚚",
+      title: "Free Delivery",
+      description: "Free shipping on orders above ₹999"
+    },
+    {
+      icon: "🔒",
+      title: "Secure Payment",
+      description: "100% secure online payment"
+    },
+    {
+      icon: "↩️",
+      title: "Easy Returns",
+      description: "Easy 7 days return policy"
+    },
+    {
+      icon: "🎧",
+      title: "24/7 Support",
+      description: "We are always here to help"
+    }
+  ]
+
+  const products = [
+    {
+      id: 1,
+      name: "Wireless Headphones",
+      price: 1999,
+      image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+    },
+    {
+      id: 2,
+      name: "Smart Watch",
+      price: 2499,
+      image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+    },
+    {
+      id: 3,
+      name: "Running Shoes",
+      price: 2999,
+      image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+    },
+    {
+      id: 4,
+      name: "Backpack",
+      price: 1499,
+      image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
+    }
+  ]
+
   return (
     <>
-    <div >
-      
-    </div>
-      <h1>My E-commerce Store</h1>
- {/* <img src={hero} alt="Logo" width="200" /> */}
+      <Header cartCount={cart} />
 
-      <div className="product-box">
-      {/* <img src={hero} alt="Logo" width="200" /> */}
+      <Hero
+        title="Discover Your Style"
+        description="Shop the latest products at amazing prices. Find everything you need in one place."
+        buttonText="Shop Now"
+        image="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900"
+      />
 
-        <Product
-          name="iPhone 16"
-          price={75000}
-           image="https://media.tatacroma.com/Croma%20Assets/Communication/Mobiles/Images/309729_0_mnt0xu.png"
-        />
+      <section className="services-section" id="services">
+        <h2>Our Services</h2>
 
-        <Product
-          name="Samsung S25"
-          price={65000}
-          image="https://tse3.mm.bing.net/th/id/OIP.vbyLm7HDyDHjbCZqCr0THwHaD_?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
-        />
+        <div className="services-container">
+          {services.map((item) => (
+            <Services
+              key={item.title}
+              icon={item.icon}
+              title={item.title}
+              description={item.description}
+            />
+          ))}
+        </div>
+      </section>
 
-        <Product
-          name="OnePlus 13"
-          price={55000}
-          image="https://rukminim2.flixcart.com/image/300/300/xif0q/mobile/w/n/z/13-cph2649-oneplus-resized-original-imahavnqhgnhyukb.jpeg"
-        />
+      <section className="products-section" id="products">
+        <h2>Our Products</h2>
 
-      </div>
+        <div className="products-container">
+          {products.map((item) => (
+            <Product
+              key={item.id}
+              name={item.name}
+              price={item.price}
+              image={item.image}
+              onAdd={() => setCart(cart + 1)}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="about-section" id="about">
+        <h2>About ShopEase</h2>
+        <p>
+          ShopEase is your trusted online shopping destination.
+          We bring quality products, affordable prices and
+          excellent customer service together.
+        </p>
+      </section>
+
+      <section className="newsletter">
+        <h2>Subscribe to Our Newsletter</h2>
+        <p>Get updates about new products and special offers.</p>
+
+        <form onSubmit={(e) => {
+          e.preventDefault()
+          alert("Thank you for subscribing!")
+        }}>
+          <input type="email" placeholder="Enter your email" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </section>
+
+      <Footer />
     </>
   )
 }
 
 export default App
+

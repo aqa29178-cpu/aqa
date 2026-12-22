@@ -14,18 +14,24 @@
 
 import React from 'react'
 
-const Product = ({ name, price, image }) => {
+
+function Product({ name, price, image, onAdd }) {
   return (
-    <div className="product">
+    <div className="product-card">
+
       <img src={image} alt={name} />
 
-      <h2>{name}</h2>
+      <h3>{name}</h3>
 
-      <h3>₹{price}</h3>
+      <h2>₹{price.toLocaleString("en-IN")}</h2>
 
-      <button>Add to Cart</button>
+      <button onClick={onAdd}>
+        Add to Cart
+      </button>
+
     </div>
   )
 }
 
 export default Product
+
